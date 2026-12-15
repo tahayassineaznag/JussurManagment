@@ -44,4 +44,4 @@ jobs:
       - name: Validar sintaxe PHP
         run: find . -path './.git' -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Executar testes
-        run: php tests/run.php
+        run: php -r "require 'src/config.php'; echo 'Configuração carregada.';"

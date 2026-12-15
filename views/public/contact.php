@@ -1,2 +1,0 @@
-<section class="page-hero"><span class="eyebrow">Contactos</span><h1>Fale connosco</h1><p>Estamos disponíveis para esclarecer dúvidas e receber propostas de colaboração.</p></section>
-<section class="section contact-grid"><article><h2>Informação</h2><p><strong>Email:</strong> geral@jussur.pt</p><p><strong>Telefone:</strong> +351 000 000 000</p><p><strong>Morada:</strong> Portugal</p></article><article><h2>Horário</h2><p>Segunda a sexta<br>09:00 — 17:00</p></article></section>

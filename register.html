@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta — Jussur</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="auth-page">
+  <main class="auth-card">
+    <a class="brand" href="index.html"><span>J</span> Jussur</a>
+    <h1>Criar conta</h1>
+    <form id="register-form">
+      <label>Nome<input name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Palavra-passe<input type="password" name="password" minlength="8" required></label>
+      <p id="form-message" class="message"></p>
+      <button class="button" type="submit">Criar conta</button>
+    </form>
+    <p>Já tem conta? <a href="login.html">Entrar</a></p>
+  </main>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

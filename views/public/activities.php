@@ -1,2 +1,0 @@
-<section class="page-hero"><span class="eyebrow">Agenda</span><h1>Atividades e eventos</h1><p>Participe nas iniciativas abertas à comunidade.</p></section>
-<section class="section card-grid"><?php foreach ($activities as $activity): ?><article class="card"><span class="badge"><?= e(date('d/m/Y · H:i', strtotime($activity['starts_at']))) ?></span><h2><?= e($activity['title']) ?></h2><p><?= e($activity['description']) ?></p><small><?= e($activity['location']) ?></small></article><?php endforeach ?></section>

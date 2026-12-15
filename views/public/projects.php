@@ -1,2 +1,0 @@
-<section class="page-hero"><span class="eyebrow">Iniciativas</span><h1>Projetos da Jussur</h1><p>Conheça os projetos públicos desenvolvidos pela associação.</p></section>
-<section class="section card-grid"><?php foreach ($projects as $project): ?><article class="card"><span class="badge"><?= e($project['status']) ?></span><h2><?= e($project['title']) ?></h2><p><?= e($project['description']) ?></p><?php if ($project['start_date']): ?><small>Início: <?= e(date('d/m/Y', strtotime($project['start_date']))) ?></small><?php endif ?></article><?php endforeach ?></section>

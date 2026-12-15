@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel — Jussur</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand light" href="dashboard.html"><span>J</span> Jussur</a>
+    <nav>
+      <button class="nav-button active" data-table="members">Membros</button>
+      <button class="nav-button" data-table="volunteers">Voluntários</button>
+      <button class="nav-button" data-table="projects">Projetos</button>
+      <button class="nav-button" data-table="activities">Atividades</button>
+    </nav>
+    <button id="logout" class="link-button">Terminar sessão</button>
+  </aside>
+  <main class="dashboard">
+    <header><div><span class="eyebrow">Área privada</span><h1 id="page-title">Membros</h1></div><span id="user-name"></span></header>
+    <section class="panel">
+      <form id="record-form"></form>
+      <div id="form-message" class="message"></div>
+      <div class="table-wrap"><table><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+    </section>
+  </main>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

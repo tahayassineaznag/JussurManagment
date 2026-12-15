@@ -1,6 +1,6 @@
 # Jussur Management
 
-Aplicação web de gestão da Associação Jussur, desenvolvida em PHP 8.2, HTML, CSS, JavaScript e MySQL. O projeto inclui uma área pública e uma área privada com controlo por perfis.
+Aplicação web de gestão da Associação Jussur, desenvolvida em PHP 8.2, HTML, CSS, JavaScript e MySQL.
 
 ## Funcionalidades
 
@@ -24,11 +24,10 @@ Aplicação web de gestão da Associação Jussur, desenvolvida em PHP 8.2, HTML
 ## Instalação no XAMPP
 
 1. Copie o projeto para `C:\xampp\htdocs\JussurManagment2.0`.
-2. Copie `.env.example` para `.env`.
-3. Ajuste os dados MySQL no `.env`:
+2. Configure as variáveis de ambiente do MySQL no XAMPP ou copie `.env.example` para `.env`.
+3. Ajuste os dados MySQL:
 
    ```env
-   APP_URL=http://localhost/JussurManagment2.0/public
    DB_HOST=127.0.0.1
    DB_PORT=3306
    DB_DATABASE=jussur_management
@@ -37,7 +36,7 @@ Aplicação web de gestão da Associação Jussur, desenvolvida em PHP 8.2, HTML
    ```
 
 4. Abra o phpMyAdmin e importe `database/schema.sql`, seguido de `database/seed.sql`.
-5. Aceda a `http://localhost/JussurManagment2.0/public`.
+5. Aceda a `http://localhost/JussurManagment2.0/index.html`.
 
 Utilizador inicial:
 
@@ -49,24 +48,21 @@ Altere esta palavra-passe imediatamente após o primeiro acesso.
 ## Desenvolvimento
 
 ```powershell
-php -S localhost:8000 -t public public/index.php
-php tests/run.php
+php -S localhost:8000
 ```
-
-O servidor PHP integrado não lê `.htaccess`; a rota do ficheiro `public/index.php` é usada como router.
 
 ## Estrutura
 
 ```text
-bootstrap/     Inicialização da aplicação
-config/        Configuração
+.vscode/       Configuração do VS Code
+assets/css/    Estilos
+assets/js/     JavaScript das páginas
 database/      Esquema e dados iniciais
-public/        Ponto de entrada, CSS e JavaScript
-routes/        Rotas HTTP
-src/Controllers Controladores
-src/Core/      Router, autenticação, vistas e funções comuns
-views/         Vistas públicas e administrativas
-tests/         Testes automatizados
+src/           Configuração, base de dados, autenticação e API
+index.html     Página pública
+login.html     Início de sessão
+register.html  Criação de conta
+dashboard.html Painel administrativo
 ```
 
 ## GitHub
@@ -77,8 +73,4 @@ O repositório remoto configurado é:
 https://github.com/tahayassineaznag/JussurManagment
 ```
 
-O workflow `.github/workflows/ci.yml` valida a sintaxe PHP, cria uma base MySQL, importa o esquema e executa os testes em cada alteração para `main` ou pull request.
-
-## Nota sobre recuperação de palavra-passe
-
-O fluxo gera um token temporário com validade de uma hora. Em ambiente de produção deve ser ligado a um serviço de email; neste projeto PAP, o token é apresentado no ecrã para permitir testar o fluxo sem depender de serviços externos.
+O workflow `.github/workflows/ci.yml` valida a sintaxe PHP e importa o esquema MySQL em cada alteração para `main` ou para a branch de desenvolvimento.
