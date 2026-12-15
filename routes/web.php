@@ -1,0 +1,66 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Controllers\ActivityController;
+use App\Controllers\AuthController;
+use App\Controllers\DashboardController;
+use App\Controllers\MemberController;
+use App\Controllers\NewsController;
+use App\Controllers\ProjectController;
+use App\Controllers\PublicController;
+use App\Controllers\ReportController;
+use App\Controllers\UserController;
+use App\Controllers\VolunteerController;
+
+$router->get('/', fn () => (new PublicController($config))->home());
+$router->get('/sobre', fn () => (new PublicController($config))->about());
+$router->get('/projetos', fn () => (new PublicController($config))->projects());
+$router->get('/atividades', fn () => (new PublicController($config))->activities());
+$router->get('/noticias', fn () => (new PublicController($config))->news());
+$router->get('/contactos', fn () => (new PublicController($config))->contact());
+$router->get('/login', fn () => (new AuthController($config))->loginForm());
+$router->post('/login', fn () => (new AuthController($config))->login());
+$router->post('/logout', fn () => (new AuthController($config))->logout());
+$router->get('/recuperar-password', fn () => (new AuthController($config))->forgotForm());
+$router->post('/recuperar-password', fn () => (new AuthController($config))->forgot());
+$router->get('/redefinir-password', fn () => (new AuthController($config))->resetForm());
+$router->post('/redefinir-password', fn () => (new AuthController($config))->reset());
+
+$router->get('/admin', fn () => (new DashboardController($config))->index());
+$router->get('/admin/membros', fn () => (new MemberController($config))->index());
+$router->get('/admin/membros/criar', fn () => (new MemberController($config))->create());
+$router->post('/admin/membros', fn () => (new MemberController($config))->store());
+$router->get('/admin/membros/editar', fn () => (new MemberController($config))->edit());
+$router->post('/admin/membros/editar', fn () => (new MemberController($config))->update());
+$router->post('/admin/membros/desativar', fn () => (new MemberController($config))->deactivate());
+$router->get('/admin/voluntarios', fn () => (new VolunteerController($config))->index());
+$router->get('/admin/voluntarios/criar', fn () => (new VolunteerController($config))->create());
+$router->post('/admin/voluntarios', fn () => (new VolunteerController($config))->store());
+$router->get('/admin/voluntarios/editar', fn () => (new VolunteerController($config))->edit());
+$router->post('/admin/voluntarios/editar', fn () => (new VolunteerController($config))->update());
+$router->post('/admin/voluntarios/tarefas', fn () => (new VolunteerController($config))->storeTask());
+$router->get('/admin/projetos', fn () => (new ProjectController($config))->index());
+$router->get('/admin/projetos/criar', fn () => (new ProjectController($config))->create());
+$router->post('/admin/projetos', fn () => (new ProjectController($config))->store());
+$router->get('/admin/projetos/editar', fn () => (new ProjectController($config))->edit());
+$router->post('/admin/projetos/editar', fn () => (new ProjectController($config))->update());
+$router->post('/admin/projetos/arquivar', fn () => (new ProjectController($config))->archive());
+$router->get('/admin/atividades', fn () => (new ActivityController($config))->index());
+$router->get('/admin/atividades/criar', fn () => (new ActivityController($config))->create());
+$router->post('/admin/atividades', fn () => (new ActivityController($config))->store());
+$router->get('/admin/atividades/editar', fn () => (new ActivityController($config))->edit());
+$router->post('/admin/atividades/editar', fn () => (new ActivityController($config))->update());
+$router->post('/admin/atividades/cancelar', fn () => (new ActivityController($config))->cancel());
+$router->get('/admin/noticias', fn () => (new NewsController($config))->index());
+$router->get('/admin/noticias/criar', fn () => (new NewsController($config))->create());
+$router->post('/admin/noticias', fn () => (new NewsController($config))->store());
+$router->get('/admin/noticias/editar', fn () => (new NewsController($config))->edit());
+$router->post('/admin/noticias/editar', fn () => (new NewsController($config))->update());
+$router->post('/admin/noticias/remover', fn () => (new NewsController($config))->remove());
+$router->get('/admin/utilizadores', fn () => (new UserController($config))->index());
+$router->get('/admin/utilizadores/criar', fn () => (new UserController($config))->create());
+$router->post('/admin/utilizadores', fn () => (new UserController($config))->store());
+$router->post('/admin/utilizadores/estado', fn () => (new UserController($config))->toggle());
+$router->get('/admin/relatorios', fn () => (new ReportController($config))->index());
+$router->get('/admin/relatorios/exportar', fn () => (new ReportController($config))->export());
